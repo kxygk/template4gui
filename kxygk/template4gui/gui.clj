@@ -2,7 +2,7 @@
   "A GUI template using `cljfx` for the GUI,
   and Pathom for the state managment"
   (:require #_[promesa.core :as promesa]
-            [kxygk.template4gui.state :as state]
+            [kxygk.template4gui.central :as central]
             kxygk.pathmore.cache
             kxygk.pathomfx.core
             [cljfx.api :as fx]))
@@ -14,22 +14,22 @@
    :scene   {:fx/type :scene
              :root    {:fx/type  :v-box
                        :children [{:fx/type        kxygk.pathomfx.core/pathprom
-                                   :env            state/env
+                                   :env            central/env
                                    :inputmap       value
-                                   :tx             [::state/birth-year]
+                                   :tx             [::central/birth-year]
                                    :loading-ui     {:fx/type :label
                                                     :text    "Loading..."}
                                    :realized-ui-fn (fn [pathom-map]
                                                      {:fx/type :label
                                                       :text    (str "Born: "
                                                                     (-> pathom-map
-                                                                        ::state/birth-year))})}
+                                                                        ::central/birth-year))})}
                                   {:fx/type   :button
                                    :text      "Next User"
                                    :on-action (fn [_]
-                                                (swap! kxygk.template4gui.state/*central
+                                                (swap! kxygk.template4gui.central/*state
                                                        update
-                                                       :id
+                                                       ::central/id
                                                        #(if (= %
                                                                3)
                                                           1
@@ -47,6 +47,6 @@
 
 (def app
   (-> {:fx/type root-state-watcher
-       :state   kxygk.template4gui.state/*central}
+       :state   kxygk.template4gui.central/*state}
       fx/create-component
       fx/on-fx-thread))

@@ -1,4 +1,4 @@
-(ns kxygk.template4gui.state
+(ns kxygk.template4gui.central
   (:require kxygk.pathmore.cache
             [com.wsscode.pathom3.connect.operation :as pco]
             [com.wsscode.pathom3.interface.async.eql :as p.a.eql]
@@ -18,10 +18,8 @@
       ::email    "bill@example.com"
       ::birthday "1969-07-12"}})
 
-(def *central
+(def *state
   (atom {::id 1}))
-
-
 
 (pco/defresolver user-by-id
   [{::keys [id]}]        ; INPUTS
@@ -33,7 +31,7 @@
   (p/vthread (do (println (str "Going in to the DB and getting user: "
                                id))
                  (Thread/sleep 2345)
-                 (get kxygk.template4gui.state/user-db
+                 (get user-db
                       id))))
 
 ;; Resolvers can be executed like a function.
