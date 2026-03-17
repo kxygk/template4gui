@@ -1,0 +1,7 @@
+{:deps  {com.wsscode/pathom3 {:mvn/version "2025.01.16-alpha"}
+         funcool/promesa     {:mvn/version "12.0.0-RC2"}
+         cljfx/cljfx         {:mvn/version "1.10.6"}
+         ;;
+         kxygk/pathmore      {:local/root "../pathmore"}
+         kxygk/pathomfx      {:local/root "../pathomfx"}}
+ :paths ["."]}

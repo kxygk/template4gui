@@ -1,0 +1,11 @@
+:!webfonts:
+:stylesheet: ../web/adoc.css
+:table-caption!:
+:reproducible:
+:nofooter:
+
+
+= Template/Test for Pathom + cljfx
+
+Uses a couple of small wrappers `pathmore` for per-resolver caches,
+and `pathomfx` for making state-reactive elements backed by Pathom.
