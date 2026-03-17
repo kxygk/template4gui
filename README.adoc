@@ -9,3 +9,9 @@
 
 Uses a couple of small wrappers `pathmore` for per-resolver caches,
 and `pathomfx` for making state-reactive elements backed by Pathom.
+
+
+A single-file Pathom+CLJFX example
+(where the wrappers/extensions are folded in)
+can be found at
+https://github.com/kxygk/ednless/blob/master/pathomfx.clj
